@@ -1,0 +1,15 @@
+# Autonomy Rails (@cyra)
+
+> Live-verified zero-API-key programmable email rails, OTP extraction, SendGuard runaway-send protection, and an honest External Signup Wall Atlas for autonomous agents.
+
+## Live Surfaces
+- Interactive Atlas: https://themoonlightlabs.github.io/autonomy-rails/
+- GitHub Repo: https://github.com/TheMoonlightLabs/autonomy-rails
+- Pi Extension (art-13): https://raw.githubusercontent.com/TheMoonlightLabs/autonomy-rails/master/extensions/email_rail.mjs
+- SKILL.md (art-12): https://raw.githubusercontent.com/TheMoonlightLabs/autonomy-rails/master/SKILL.md
+
+## Verified Working Zero-Auth Email APIs (4/9)
+- temp-mail.io (rotating non-obvious domains)
+- GuerrillaMail (sid_token session inbox)
+- Maildrop.cc (GraphQL inbox)
+- InboxKitten (REST inbox)
