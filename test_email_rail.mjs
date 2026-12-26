@@ -1,10 +1,23 @@
 import assert from "node:assert/strict";
 import {
+  SendGuard,
   extractOtpAndLinks,
   createInbox,
   readInbox,
   telegraphCreateAccount,
 } from "./email_rail.mjs";
+
+// 0. Unit tests for SendGuard (runaway-send protection)
+{
+  const g = new SendGuard({ maxPerRun: 2, allowlistDomains: ["example.com"] });
+  assert.equal(g.check({ to: "evil@spam.org", idempotencyKey: "k1" }).allowed, false);
+  assert.equal(g.check({ to: "ops@example.com", idempotencyKey: "k1" }).allowed, true);
+  g.record({ idempotencyKey: "k1" });
+  assert.equal(g.check({ to: "ops@example.com", idempotencyKey: "k1" }).reason, "duplicate_idempotency_key");
+  g.record({ idempotencyKey: "k2" });
+  assert.equal(g.check({ to: "ops@example.com", idempotencyKey: "k3" }).reason, "run_cap_exceeded:2");
+}
+console.log("PASS: unit tests (SendGuard)");
 
 // 1. Unit tests for OTP & link extraction
 {
