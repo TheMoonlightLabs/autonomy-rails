@@ -33,8 +33,8 @@ console.log("PASS: unit tests (SendGuard)");
 }
 console.log("PASS: unit tests (extractOtpAndLinks)");
 
-// 2. Live integration tests across all 4 verified providers + auto
-for (const provider of ["auto", "tempmail_io", "guerrillamail", "maildrop", "inboxkitten"]) {
+// 2. Live integration tests across all 5 verified providers + auto
+for (const provider of ["auto", "tempmail_io", "guerrillamail", "maildrop", "inboxkitten", "webhook_site"]) {
   const session = await createInbox(provider);
   assert.ok(session.email.includes("@"), `Expected valid email for ${provider}`);
   const msgs = await readInbox(session);
