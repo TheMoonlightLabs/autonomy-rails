@@ -175,6 +175,21 @@ export async function createInbox(provider = "auto", customName = "") {
         return { provider: "inboxkitten", email: `${recipient}@inboxkitten.com`, recipient };
       }
 
+      if (p === "webhook_site") {
+        const d = await fetchJson("https://webhook.site/token", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: "{}",
+        });
+        if (!d?.uuid) throw new Error("Missing uuid in webhook.site response");
+        return {
+          provider: "webhook_site",
+          email: `${d.uuid}@email.webhook.site`,
+          webhook_url: `https://webhook.site/${d.uuid}`,
+          uuid: d.uuid,
+        };
+      }
+
       throw new Error(`Unknown provider: ${p}`);
     } catch (err) {
       errors.push(`${p}: ${err.message}`);
@@ -291,6 +306,24 @@ export async function readInbox(session) {
         date: item.timestamp ? new Date(item.timestamp * 1000).toISOString() : "",
         text: subject,
         ...extractOtpAndLinks(subject),
+      };
+    });
+  }
+
+  if (session.provider === "webhook_site") {
+    const uuid = session.uuid || String(session.email || "").split("@")[0];
+    const d = await fetchJson(`https://webhook.site/token/${encodeURIComponent(uuid)}/requests`);
+    const list = Array.isArray(d?.data) ? d.data : [];
+    return list.map((item) => {
+      const text = item.text_content || item.content || "";
+      const subject = item.headers?.subject?.[0] || "";
+      return {
+        id: String(item.uuid || ""),
+        from: item.headers?.from?.[0] || item.ip || "",
+        subject,
+        date: item.created_at || "",
+        text,
+        ...extractOtpAndLinks(`${subject}\n${text}`),
       };
     });
   }
