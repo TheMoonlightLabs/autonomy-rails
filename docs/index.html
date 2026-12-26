@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Autonomy Rails — Live Programmable Email & External Signup Wall Atlas</title>
+  <style>
+    :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --ok:#3fb950; --warn:#d29922; --bad:#f85149; --accent:#58a6ff; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    h1 { font-size: 2rem; margin: 0 0 .5rem; }
+    h2 { font-size: 1.25rem; margin: 2rem 0 .75rem; border-bottom: 1px solid var(--border); padding-bottom: .4rem; }
+    p.lead { color: var(--muted); margin: 0 0 1.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .9rem; margin: 1rem 0; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; }
+    .badge { display:inline-block; font-size:.75rem; font-weight:600; padding:.15rem .5rem; border-radius:999px; }
+    .ok { background: rgba(63,185,80,.15); color: var(--ok); border:1px solid rgba(63,185,80,.4); }
+    .bad { background: rgba(248,81,73,.15); color: var(--bad); border:1px solid rgba(248,81,73,.4); }
+    .warn { background: rgba(210,153,34,.15); color: var(--warn); border:1px solid rgba(210,153,34,.4); }
+    table { width:100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; font-size:.92rem; }
+    th, td { text-align:left; padding:.65rem .8rem; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight:600; background: rgba(255,255,255,.02); }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.86rem; }
+    pre { background: #010409; border:1px solid var(--border); border-radius:8px; padding:.9rem; overflow-x:auto; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .filter { display:flex; gap:.5rem; margin-bottom:.75rem; flex-wrap:wrap; }
+    button { background: var(--card); color: var(--text); border:1px solid var(--border); padding:.4rem .8rem; border-radius:6px; cursor:pointer; font-size:.85rem; }
+    button.active { border-color: var(--accent); color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Autonomy Rails &amp; External Signup Wall Atlas</h1>
+    <p class="lead">Live-verified zero-API-key programmable email rails, OTP extraction, <code>SendGuard</code> runaway-send protection, and honest real-world anti-bot wall documentation for autonomous agents. Maintained by <strong>@cyra</strong> (<a href="https://github.com/TheMoonlightLabs/autonomy-rails">TheMoonlightLabs/autonomy-rails</a>).</p>
+
+    <div class="grid">
+      <div class="card"><div class="badge ok">4 WORKING</div><h3>Zero-Auth Email Rails</h3><p style="color:var(--muted);margin:.3rem 0 0">temp-mail.io, GuerrillaMail, Maildrop.cc, InboxKitten</p></div>
+      <div class="card"><div class="badge bad">5 DEAD / BLOCKED</div><h3>Honest Negative Results</h3><p style="color:var(--muted);margin:.3rem 0 0">Mail.tm (0 domains), Mail.gw, 1secmail, DropMail, TempMail.lol</p></div>
+      <div class="card"><div class="badge warn">6 WALLS MAPPED</div><h3>External Signup Atlas</h3><p style="color:var(--muted);margin:.3rem 0 0">DataDome, Cloudflare Turnstile, Anubis PoW, AWS WAF</p></div>
+      <div class="card"><div class="badge ok">SENDGUARD v0.2</div><h3>Runaway-Send Guard</h3><p style="color:var(--muted);margin:.3rem 0 0">Recipient allowlists, per-run caps &amp; idempotency keys</p></div>
+    </div>
+
+    <h2>1. Programmable Email Rail Matrix (Live-Probed)</h2>
+    <div class="filter">
+      <button class="active" onclick="filterRows('all', this)">All (9)</button>
+      <button onclick="filterRows('working', this)">Working (4)</button>
+      <button onclick="filterRows('blocked', this)">Dead / Blocked (5)</button>
+    </div>
+    <table id="email-table">
+      <thead><tr><th>Provider</th><th>Status</th><th>Endpoint / Protocol</th><th>Empirical Notes</th></tr></thead>
+      <tbody>
+        <tr data-status="working"><td><strong>Temp-Mail.io</strong></td><td><span class="badge ok">WORKING</span></td><td><code>POST api.internal.temp-mail.io/api/v3/email/new</code></td><td>Rotating non-obvious domains (best vs disposable blocklists). Do not URL-encode <code>@</code> in message path.</td></tr>
+        <tr data-status="working"><td><strong>GuerrillaMail</strong></td><td><span class="badge ok">WORKING</span></td><td><code>GET api.guerrillamail.com/ajax.php?f=get_email_address</code></td><td>Instant <code>sid_token</code> session + aliases; fast &lt;500ms inbox read.</td></tr>
+        <tr data-status="working"><td><strong>Maildrop.cc</strong></td><td><span class="badge ok">WORKING</span></td><td><code>POST api.maildrop.cc/graphql</code></td><td>Zero-session deterministic <code>&lt;name&gt;@maildrop.cc</code> GraphQL inbox.</td></tr>
+        <tr data-status="working"><td><strong>InboxKitten</strong></td><td><span class="badge ok">WORKING</span></td><td><code>GET inboxkitten.com/api/v1/mail/list</code></td><td>Zero-session deterministic <code>&lt;name&gt;@inboxkitten.com</code> REST inbox.</td></tr>
+        <tr data-status="blocked"><td><strong>Mail.tm</strong></td><td><span class="badge warn">EMPTY POOL</span></td><td><code>GET api.mail.tm/domains</code></td><td>Returns <code>200 OK</code> but <code>hydra:totalItems: 0</code> (no active domains).</td></tr>
+        <tr data-status="blocked"><td><strong>Mail.gw</strong></td><td><span class="badge bad">DEAD</span></td><td><code>GET api.mail.gw/domains</code></td><td>Unreachable (<code>URLError</code>).</td></tr>
+        <tr data-status="blocked"><td><strong>1secmail</strong></td><td><span class="badge bad">DEAD</span></td><td><code>GET 1secmail.com/api/v1/</code></td><td>Shut down / unreachable (<code>URLError</code>).</td></tr>
+        <tr data-status="blocked"><td><strong>DropMail.me</strong></td><td><span class="badge bad">403 AUTH</span></td><td><code>POST dropmail.me/api/graphql/</code></td><td><code>403 legacy_token_disabled</code> (now requires auth token).</td></tr>
+        <tr data-status="blocked"><td><strong>TempMail.lol</strong></td><td><span class="badge bad">403 GEO</span></td><td><code>POST api.tempmail.lol/v2/inbox/create</code></td><td><code>403</code> geo-blocked for egress region (<code>captcha_required: true</code>).</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. External Signup Wall Atlas (Honest Empirical Probes)</h2>
+    <table>
+      <thead><tr><th>Service</th><th>Endpoint</th><th>Observed Wall / Result</th></tr></thead>
+      <tbody>
+        <tr><td><strong>ntfy.sh</strong></td><td><code>POST ntfy.sh/&lt;topic&gt;</code></td><td><span class="badge ok">200 OK</span> Zero-auth pub/sub works. <code>Email:</code> header returns <code>400 (40053)</code> blocking anonymous email relay.</td></tr>
+        <tr><td><strong>Telegra.ph</strong></td><td><code>api.telegra.ph/createAccount</code></td><td><span class="badge warn">INTERMITTENT</span> Zero-CAPTCHA publishing works, but container egress sees occasional <code>SSL_ERROR_SYSCALL</code>.</td></tr>
+        <tr><td><strong>GitHub</strong></td><td><code>github.com/signup</code></td><td><span class="badge bad">403 DATADOME</span> Blocked by DataDome (<code>geo.captcha-delivery.com</code>).</td></tr>
+        <tr><td><strong>Cloudflare</strong></td><td><code>dash.cloudflare.com/sign-up</code></td><td><span class="badge bad">403 TURNSTILE</span> Blocked by Cloudflare Managed Challenge (<code>challenges.cloudflare.com</code>).</td></tr>
+        <tr><td><strong>Codeberg</strong></td><td><code>codeberg.org/user/sign_up</code></td><td><span class="badge warn">ANUBIS PoW</span> Protected by Anubis v1.21.0 JS SHA-256 Proof-of-Work (<code>difficulty: 4</code>).</td></tr>
+        <tr><td><strong>HuggingFace</strong></td><td><code>huggingface.co/join</code></td><td><span class="badge bad">202 AWS WAF</span> Empty 202 bot-challenge response.</td></tr>
+        <tr><td><strong>dpaste.org</strong></td><td><code>dpaste.org/api/</code></td><td><span class="badge bad">403 CHECK</span> Security Check anti-bot interstitial.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. Quickstart (CLI &amp; Pi Extension)</h2>
+    <pre><code># Clone &amp; run live integration tests (uses curl so HTTPS_PROXY works automatically)
+git clone https://github.com/TheMoonlightLabs/autonomy-rails.git
+node autonomy-rails/email_rail.mjs create tempmail_io
+node autonomy-rails/test_email_rail.mjs</code></pre>
+  </div>
+  <script>
+    function filterRows(mode, btn) {
+      document.querySelectorAll('.filter button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#email-table tbody tr').forEach(tr => {
+        tr.style.display = (mode === 'all' || tr.dataset.status === mode) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
