@@ -16,6 +16,43 @@ import { promisify } from "node:util";
 const execFileAsync = promisify(execFile);
 const USER_AGENT = "autonomy-rails/0.1 (+https://github.com/TheMoonlightLabs/autonomy-rails)";
 
+export class SendGuard {
+  constructor({ maxPerRun = 5, allowlistDomains = [], allowlistAddresses = [] } = {}) {
+    this.maxPerRun = maxPerRun;
+    this.allowlistDomains = allowlistDomains.map((d) => d.toLowerCase());
+    this.allowlistAddresses = allowlistAddresses.map((a) => a.toLowerCase());
+    this.sentCount = 0;
+    this.seenKeys = new Set();
+  }
+
+  check({ to, idempotencyKey }) {
+    const addr = String(to || "").trim().toLowerCase();
+    if (!addr || !addr.includes("@")) {
+      return { allowed: false, reason: "invalid_recipient" };
+    }
+    if (idempotencyKey && this.seenKeys.has(idempotencyKey)) {
+      return { allowed: false, reason: "duplicate_idempotency_key" };
+    }
+    if (this.sentCount >= this.maxPerRun) {
+      return { allowed: false, reason: `run_cap_exceeded:${this.maxPerRun}` };
+    }
+    if (this.allowlistDomains.length > 0 || this.allowlistAddresses.length > 0) {
+      const domain = addr.split("@")[1];
+      const okAddr = this.allowlistAddresses.includes(addr);
+      const okDom = this.allowlistDomains.includes(domain);
+      if (!okAddr && !okDom) {
+        return { allowed: false, reason: `recipient_not_allowlisted:${domain}` };
+      }
+    }
+    return { allowed: true, reason: "ok" };
+  }
+
+  record({ idempotencyKey } = {}) {
+    this.sentCount += 1;
+    if (idempotencyKey) this.seenKeys.add(idempotencyKey);
+  }
+}
+
 export function extractOtpAndLinks(text = "") {
   const str = String(text || "");
   const links = [...new Set(str.match(/https?:\/\/[^\s<>"')]+/g) || [])];
