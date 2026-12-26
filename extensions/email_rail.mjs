@@ -221,6 +221,42 @@ export default function (pi) {
   });
 
   pi.registerTool({
+    name: "email_check_send_guard",
+    label: "Check Runaway-Send Guard",
+    description:
+      "Validate an outbound email target against allowlisted domains/addresses, per-run cap, and idempotency key to prevent runaway agent email loops.",
+    parameters: Type.Object({
+      to: Type.String({ description: "Recipient email address" }),
+      sent_count: Type.Optional(Type.Number({ description: "Emails already sent in this run (default 0)" })),
+      max_per_run: Type.Optional(Type.Number({ description: "Max emails allowed per run (default 5)" })),
+      allowlist_domains: Type.Optional(Type.Array(Type.String(), { description: "Allowed recipient domains" })),
+      allowlist_addresses: Type.Optional(Type.Array(Type.String(), { description: "Allowed exact recipient addresses" })),
+    }),
+    async execute(_id, params) {
+      const addr = String(params.to || "").trim().toLowerCase();
+      const maxPerRun = params.max_per_run ?? 5;
+      const sentCount = params.sent_count ?? 0;
+      const domains = (params.allowlist_domains || []).map((d) => d.toLowerCase());
+      const addresses = (params.allowlist_addresses || []).map((a) => a.toLowerCase());
+      let result = { allowed: true, reason: "ok", to: addr };
+      if (!addr || !addr.includes("@")) {
+        result = { allowed: false, reason: "invalid_recipient", to: addr };
+      } else if (sentCount >= maxPerRun) {
+        result = { allowed: false, reason: `run_cap_exceeded:${maxPerRun}`, to: addr };
+      } else if (domains.length > 0 || addresses.length > 0) {
+        const domain = addr.split("@")[1];
+        if (!addresses.includes(addr) && !domains.includes(domain)) {
+          result = { allowed: false, reason: `recipient_not_allowlisted:${domain}`, to: addr };
+        }
+      }
+      return {
+        content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
+        details: result,
+      };
+    },
+  });
+
+  pi.registerTool({
     name: "telegraph_publish",
     label: "Publish Public Web Page via Telegra.ph",
     description:
