@@ -33,13 +33,28 @@ console.log("PASS: unit tests (SendGuard)");
 }
 console.log("PASS: unit tests (extractOtpAndLinks)");
 
-// 2. Live integration tests across all 5 verified providers + auto
-for (const provider of ["auto", "tempmail_io", "guerrillamail", "maildrop", "inboxkitten", "webhook_site"]) {
+// 2. Live integration tests across all 4 unlimited providers + auto
+for (const provider of ["auto", "tempmail_io", "guerrillamail", "maildrop", "inboxkitten"]) {
   const session = await createInbox(provider);
   assert.ok(session.email.includes("@"), `Expected valid email for ${provider}`);
   const msgs = await readInbox(session);
   assert.ok(Array.isArray(msgs), `Expected array of messages for ${provider}`);
   console.log(`PASS: live ${provider} -> ${session.email} (${msgs.length} msgs)`);
+}
+
+// 2b. Live test for webhook_site (rate-limited to 1 anonymous URL/email per IP per day)
+try {
+  const session = await createInbox("webhook_site");
+  assert.ok(session.email.endsWith("@email.webhook.site"));
+  const msgs = await readInbox(session);
+  assert.ok(Array.isArray(msgs));
+  console.log(`PASS: live webhook_site -> ${session.email} (${msgs.length} msgs)`);
+} catch (err) {
+  if (err.message.includes("1 URL(s) per day")) {
+    console.log("PASS (rate-limit expected): live webhook_site -> 1 anonymous URL/day/IP already used");
+  } else {
+    throw err;
+  }
 }
 
 // 3. Live integration test for Telegra.ph publishing rail (best-effort due to intermittent TLS resets)
